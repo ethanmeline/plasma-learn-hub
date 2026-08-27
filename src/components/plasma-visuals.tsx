@@ -96,7 +96,7 @@ export function StabilityDiagram({ className = "" }: { className?: string }) {
   );
 }
 
-export function Diagram({ kind, className }: { kind?: string; className?: string }) {
+export function Diagram({ kind, className = "" }: { kind?: string; className?: string }) {
   if (kind === "tokamak") return <TokamakDiagram className={className} />;
   if (kind === "lawson") return <LawsonChart className={className} />;
   if (kind === "stability") return <StabilityDiagram className={className} />;

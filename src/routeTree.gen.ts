@@ -10,12 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as CommunityIndexRouteImport } from './routes/community.index'
+import { Route as CommunityPostIdRouteImport } from './routes/community.$postId'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityIndexRoute = CommunityIndexRouteImport.update({
+  id: '/community/',
+  path: '/community/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityPostIdRoute = CommunityPostIdRouteImport.update({
+  id: '/community/$postId',
+  path: '/community/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
@@ -31,31 +49,62 @@ const LearnSlugRoute = LearnSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/onboarding': typeof OnboardingRoute
+  '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
+  '/community/': typeof CommunityIndexRoute
   '/learn/': typeof LearnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/onboarding': typeof OnboardingRoute
+  '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
+  '/community': typeof CommunityIndexRoute
   '/learn': typeof LearnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/onboarding': typeof OnboardingRoute
+  '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
+  '/community/': typeof CommunityIndexRoute
   '/learn/': typeof LearnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/learn/$slug' | '/learn/'
+  fullPaths:
+    | '/'
+    | '/onboarding'
+    | '/community/$postId'
+    | '/learn/$slug'
+    | '/community/'
+    | '/learn/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/learn/$slug' | '/learn'
-  id: '__root__' | '/' | '/learn/$slug' | '/learn/'
+  to:
+    | '/'
+    | '/onboarding'
+    | '/community/$postId'
+    | '/learn/$slug'
+    | '/community'
+    | '/learn'
+  id:
+    | '__root__'
+    | '/'
+    | '/onboarding'
+    | '/community/$postId'
+    | '/learn/$slug'
+    | '/community/'
+    | '/learn/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OnboardingRoute: typeof OnboardingRoute
+  CommunityPostIdRoute: typeof CommunityPostIdRoute
   LearnSlugRoute: typeof LearnSlugRoute
+  CommunityIndexRoute: typeof CommunityIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
 }
 
@@ -66,6 +115,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/': {
+      id: '/community/'
+      path: '/community'
+      fullPath: '/community/'
+      preLoaderRoute: typeof CommunityIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/$postId': {
+      id: '/community/$postId'
+      path: '/community/$postId'
+      fullPath: '/community/$postId'
+      preLoaderRoute: typeof CommunityPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/': {
@@ -87,7 +157,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OnboardingRoute: OnboardingRoute,
+  CommunityPostIdRoute: CommunityPostIdRoute,
   LearnSlugRoute: LearnSlugRoute,
+  CommunityIndexRoute: CommunityIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
 }
 export const routeTree = rootRouteImport

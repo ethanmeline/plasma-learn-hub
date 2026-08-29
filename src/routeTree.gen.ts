@@ -10,6 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as CollaborateRouteImport } from './routes/collaborate'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as MentorRouteImport } from './routes/mentor'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as CommunityIndexRouteImport } from './routes/community.index'
 import { Route as CommunityPostIdRouteImport } from './routes/community.$postId'
@@ -19,6 +23,26 @@ import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollaborateRoute = CollaborateRouteImport.update({
+  id: '/collaborate',
+  path: '/collaborate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentorRoute = MentorRouteImport.update({
+  id: '/mentor',
+  path: '/mentor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingRoute = OnboardingRouteImport.update({
@@ -49,6 +73,10 @@ const LearnSlugRoute = LearnSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/collaborate': typeof CollaborateRoute
+  '/dashboard': typeof DashboardRoute
+  '/mentor': typeof MentorRoute
   '/onboarding': typeof OnboardingRoute
   '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -57,6 +85,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/collaborate': typeof CollaborateRoute
+  '/dashboard': typeof DashboardRoute
+  '/mentor': typeof MentorRoute
   '/onboarding': typeof OnboardingRoute
   '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -66,6 +98,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/collaborate': typeof CollaborateRoute
+  '/dashboard': typeof DashboardRoute
+  '/mentor': typeof MentorRoute
   '/onboarding': typeof OnboardingRoute
   '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -76,6 +112,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/analytics'
+    | '/collaborate'
+    | '/dashboard'
+    | '/mentor'
     | '/onboarding'
     | '/community/$postId'
     | '/learn/$slug'
@@ -84,6 +124,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/analytics'
+    | '/collaborate'
+    | '/dashboard'
+    | '/mentor'
     | '/onboarding'
     | '/community/$postId'
     | '/learn/$slug'
@@ -92,6 +136,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/analytics'
+    | '/collaborate'
+    | '/dashboard'
+    | '/mentor'
     | '/onboarding'
     | '/community/$postId'
     | '/learn/$slug'
@@ -101,6 +149,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalyticsRoute: typeof AnalyticsRoute
+  CollaborateRoute: typeof CollaborateRoute
+  DashboardRoute: typeof DashboardRoute
+  MentorRoute: typeof MentorRoute
   OnboardingRoute: typeof OnboardingRoute
   CommunityPostIdRoute: typeof CommunityPostIdRoute
   LearnSlugRoute: typeof LearnSlugRoute
@@ -115,6 +167,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collaborate': {
+      id: '/collaborate'
+      path: '/collaborate'
+      fullPath: '/collaborate'
+      preLoaderRoute: typeof CollaborateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentor': {
+      id: '/mentor'
+      path: '/mentor'
+      fullPath: '/mentor'
+      preLoaderRoute: typeof MentorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -157,6 +237,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalyticsRoute: AnalyticsRoute,
+  CollaborateRoute: CollaborateRoute,
+  DashboardRoute: DashboardRoute,
+  MentorRoute: MentorRoute,
   OnboardingRoute: OnboardingRoute,
   CommunityPostIdRoute: CommunityPostIdRoute,
   LearnSlugRoute: LearnSlugRoute,

@@ -15,6 +15,8 @@ import { Route as CollaborateRouteImport } from './routes/collaborate'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as MentorRouteImport } from './routes/mentor'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as QrRouteImport } from './routes/qr'
 import { Route as CommunityIndexRouteImport } from './routes/community.index'
 import { Route as CommunityPostIdRouteImport } from './routes/community.$postId'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
@@ -50,6 +52,16 @@ const OnboardingRoute = OnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QrRoute = QrRouteImport.update({
+  id: '/qr',
+  path: '/qr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityIndexRoute = CommunityIndexRouteImport.update({
   id: '/community/',
   path: '/community/',
@@ -78,6 +90,8 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/mentor': typeof MentorRoute
   '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/qr': typeof QrRoute
   '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/community/': typeof CommunityIndexRoute
@@ -90,6 +104,8 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/mentor': typeof MentorRoute
   '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/qr': typeof QrRoute
   '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/community': typeof CommunityIndexRoute
@@ -103,6 +119,8 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/mentor': typeof MentorRoute
   '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/qr': typeof QrRoute
   '/community/$postId': typeof CommunityPostIdRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/community/': typeof CommunityIndexRoute
@@ -117,6 +135,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/mentor'
     | '/onboarding'
+    | '/profile'
+    | '/qr'
     | '/community/$postId'
     | '/learn/$slug'
     | '/community/'
@@ -129,6 +149,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/mentor'
     | '/onboarding'
+    | '/profile'
+    | '/qr'
     | '/community/$postId'
     | '/learn/$slug'
     | '/community'
@@ -141,6 +163,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/mentor'
     | '/onboarding'
+    | '/profile'
+    | '/qr'
     | '/community/$postId'
     | '/learn/$slug'
     | '/community/'
@@ -154,6 +178,8 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   MentorRoute: typeof MentorRoute
   OnboardingRoute: typeof OnboardingRoute
+  ProfileRoute: typeof ProfileRoute
+  QrRoute: typeof QrRoute
   CommunityPostIdRoute: typeof CommunityPostIdRoute
   LearnSlugRoute: typeof LearnSlugRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
@@ -204,6 +230,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qr': {
+      id: '/qr'
+      path: '/qr'
+      fullPath: '/qr'
+      preLoaderRoute: typeof QrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community/': {
       id: '/community/'
       path: '/community'
@@ -242,6 +282,8 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   MentorRoute: MentorRoute,
   OnboardingRoute: OnboardingRoute,
+  ProfileRoute: ProfileRoute,
+  QrRoute: QrRoute,
   CommunityPostIdRoute: CommunityPostIdRoute,
   LearnSlugRoute: LearnSlugRoute,
   CommunityIndexRoute: CommunityIndexRoute,

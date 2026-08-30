@@ -16,7 +16,7 @@ export const Route = createFileRoute("/qr")({
       { property: "og:description", content: "Turn any module, project or post into a classroom-ready QR code." },
     ],
   }),
-  component: QrPage;
+  component: QrPage,
 });
 
 type Kind = "module" | "project" | "post" | "resource";
